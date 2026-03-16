@@ -1,12 +1,31 @@
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import './App.css'
-import Counter from './Counter'
-import Batsman from './Batsman'
+import Counter from './Counter';
+import Batsman from './Batsman';
+import Users from './Users';
+import Friends from './Friends';
+import Posts from './Posts';
+import Players from './Players'
+
+// const fetchUsers = fetch("https://jsonplaceholder.typicode.com/users")
+//   .then(res => res.json());
+
+// const fetchFriends =async()=>{
+//   const res = await fetch("https://jsonplaceholder.typicode.com/users");
+//   return res.json();
+// }
+
+// const fetchPosts = async()=>{
+//   const res = await fetch('https://jsonplaceholder.typicode.com/posts');
+//   return res.json();
+// }
 
 function App() {
+  // const friendsPromise = fetchFriends();
+  // const postsPromise = fetchPosts();
   const [count, setCount] = useState(0)
   function handleClick(){
     alert('I m clicked')
@@ -22,6 +41,20 @@ function App() {
     <>
       <section id="center">
         <h3>React Core Concept 2</h3>
+        <Players></Players>
+
+        {/* <Suspense fallback={<h4>Posts are coming ...</h4>}>
+            <Posts postsPromise={postsPromise}></Posts>
+          </Suspense> */}
+
+        {/* <Suspense fallback={<h3>Loading...</h3>}>
+          <Users fetchUsers={fetchUsers}></Users>
+        </Suspense> */}
+
+        {/* <Suspense fallback={<h3>Friends are coming for treat...</h3>}>
+          <Friends friendsPromise={friendsPromise}></Friends>
+        </Suspense> */}
+
         <Counter></Counter>
         <Batsman></Batsman>
           <div id="btn">
